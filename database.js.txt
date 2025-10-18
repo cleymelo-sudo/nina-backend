@@ -1,15 +1,17 @@
 const sqlite3 = require('sqlite3').verbose();
-const db = new sqlite3.Database('./pedidos.db');
+const db = new sqlite3.Database('./nina.db');
 
+// Criação da tabela de pedidos
 db.serialize(() => {
-  db.run(`CREATE TABLE IF NOT EXISTS pedidos (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    arquivo_nome TEXT,
-    paginas INTEGER,
-    valor REAL,
-    status_pagamento TEXT DEFAULT 'pendente',
-    data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP
-  )`);
+  db.run(`
+    CREATE TABLE IF NOT EXISTS pedidos (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      arquivo_nome TEXT,
+      paginas INTEGER,
+      valor REAL,
+      status_pagamento TEXT DEFAULT 'pendente'
+    )
+  `);
 });
 
 module.exports = db;
